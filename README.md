@@ -1,28 +1,63 @@
-# Saklolo 161 — Dispatcher Web Dashboard
+# Saklolo 161: Dispatcher Dashboard
 
-React 19 + Vite + Tailwind v4 control room for the **Saklolo 161 Emergency Response System** (Marikina City). Dispatchers triage reports, dispatch stations/units, track incidents live, review evidence, and manage staff accounts against the `saklolo161-backend` API on Render.
+The control room web app for **Saklolo 161**, an emergency reporting and dispatch system for Marikina City. Dispatchers triage incoming reports, assign stations and units, follow incidents on a live map and review evidence.
 
-## Scripts
+**Live:** https://saklolo161-web.vercel.app (staff sign-in required)
+
+![Dispatcher map with live alerts](docs/screenshots/dashboard.png)
+
+## The system
+
+| Repository | Role |
+|---|---|
+| [saklolo161-backend](https://github.com/DenverAxelMarbida/saklolo161-backend) | REST API, authentication, SMS and external data |
+| **saklolo161-web** (this one) | Dispatcher dashboard |
+| [saklolo161-mobile](https://github.com/DenverAxelMarbida/saklolo161-mobile) | Citizen reporting app |
+
+## Features
+
+- Active queue with category filters and new-incident notifications
+- Triage, dispatch and live tracking with routes and arrival estimates
+- Evidence gallery and resolved-incident log
+- Weather and river level cards
+- Admin-only management of staff accounts, stations and units
+
+## Tech stack
+
+React 19, Vite, Tailwind CSS v4, Mapbox GL, Firebase Authentication, Axios, Vitest with React Testing Library, oxlint.
+
+## Run locally
 
 ```bash
-npm run dev      # local dev server (Vite)
-npm run build    # production build
-npm run preview  # preview the production build
-npm run lint     # oxlint
-npm test         # vitest run (24-file RTL suite)
+npm ci
+npm run dev
 ```
 
-## Environment (`.env`, `VITE_`-prefixed or stripped from the bundle)
+Create a `.env` file from `.env.example`:
 
 | Variable | Purpose |
 |---|---|
-| `VITE_API_BASE_URL` | Backend base URL — Render URL normally, `http://localhost:5000` for local-backend iteration |
-| `VITE_MAPBOX_TOKEN` | Mapbox public token for `mapbox-gl` maps |
-| `VITE_FIREBASE_API_KEY` / `VITE_FIREBASE_AUTH_DOMAIN` / `VITE_FIREBASE_PROJECT_ID` / `VITE_FIREBASE_APP_ID` | Firebase client SDK (dispatcher sign-in) |
+| `VITE_API_BASE_URL` | Backend URL, for example `http://localhost:5000` |
+| `VITE_MAPBOX_TOKEN` | Mapbox public token |
+| `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID` | Firebase client settings for staff sign-in |
 
-## Notes for contributors
+## Checks
 
-- Auth is Firebase client SDK behind `src/lib/auth.js`'s subscription shape (`onAuthChange`) — see `AGENTS.md`.
-- Category colors are canonical in `src/lib/config.js`, not the CSS tokens.
-- User Management UI is admin-role only, end to end.
-- See `AGENTS.md` for roadmap context, hard rules, and the staff API table.
+```bash
+npm run lint
+npm test       # 482 tests in 26 files
+npm run build
+```
+
+## Project structure
+
+```text
+src/components   screens and UI
+src/hooks        polling, map and weather data
+src/lib          API client, auth, configuration, formatting
+test             component and unit tests
+```
+
+## Team and my role
+
+I was Lead Full-Stack Developer and Project Manager. Contributors: [@DenverAxelMarbida](https://github.com/DenverAxelMarbida), [@Dokja51-49](https://github.com/Dokja51-49), [@XTiaaaaan](https://github.com/XTiaaaaan).
